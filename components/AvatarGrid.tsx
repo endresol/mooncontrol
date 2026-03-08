@@ -14,13 +14,16 @@ type avatar = {
   contract: string;
 };
 
+type Collection = "genesis" | "3d" | "mutant";
+
 interface AvatarCardProps {
   avatars: avatar[];
-  is3d: boolean;
+  is3d?: boolean;
+  collection?: Collection;
   name: string;
 }
 
-const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, name }) => {
+const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name }) => {
   const itemsPerPage = 10; // Number of items per page
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -177,6 +180,7 @@ const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, name }) => {
               apeId={avatar.id.toString()}
               onClick={() => openModal(avatar.id)}
               is3d={is3d}
+              collection={collection}
               isStaked={avatar.isStaked}
               stakedAt={avatar.stakedAt}
               StakeClick={() =>

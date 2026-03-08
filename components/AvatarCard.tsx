@@ -3,26 +3,42 @@ import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
 
+type Collection = "genesis" | "3d" | "mutant";
+
 interface AvatarCardProps {
   apeId: string;
   onClick: () => void;
-  is3d: boolean;
+  is3d?: boolean;
+  collection?: Collection;
   isStaked: boolean;
   stakedAt: Date | null;
   StakeClick: () => void;
 }
 
+const collectionLabels: Record<Collection, string> = {
+  genesis: "Genesis",
+  "3d": "3D Avatar",
+  mutant: "Mutant",
+};
+
+const collectionPaths: Record<Collection, string> = {
+  genesis: "https://storage.moonapelab.io/static/moonapes/images",
+  "3d": "https://storage.moonapelab.io/static/moonapes3d/images",
+  mutant: "https://storage.moonapelab.io/mutants_images/thumbs",
+};
+
 const AvatarCard: React.FC<AvatarCardProps> = ({
   apeId,
   onClick,
   is3d,
+  collection: collectionProp,
   isStaked,
   stakedAt,
   StakeClick,
 }) => {
-  const filepath = is3d
-    ? "https://storage.moonapelab.io/static/moonapes3d/images"
-    : "https://storage.moonapelab.io/static/moonapes/images";
+  const collection: Collection = collectionProp ?? (is3d ? "3d" : "genesis");
+  const filepath = collectionPaths[collection];
+  const label = collectionLabels[collection];
 
   return (
     <div
@@ -52,13 +68,13 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
       <Image
         className="object-cover w-full aspect-square rounded-xl"
         src={`${filepath}/${apeId}.png`}
-        alt={`Moon Ape Lab ${is3d ? " 3D" : " Genesis"} Avatar`}
+        alt={`Moon Ape Lab ${label} Avatar`}
         width={400}
         height={400}
       />
       <div className="p-2">
         <h2 className="text-l font-semibold text-left text-bison-500">
-          {`${is3d ? "3D Avatar" : " Genesis"} #${apeId}`}
+          {`${label} #${apeId}`}
         </h2>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { nfts_apenft } from "../../db/schema/nfts_apenft";
 import { stakingHoldings } from "../../db/schema/stakingHoldings";
 import { eq, and, sql } from "drizzle-orm";
 
-import AvatarGrid from "@/components/AvatarGrid";
+import GenesisPageContent from "@/components/GenesisPageContent";
 
 type avatar = {
   id: number;
@@ -64,18 +64,9 @@ export default async function Genesis() {
   }
 
   return (
-    <>
-      <div className="w-full page-bg bg-avatar">
-        {myAvatars.length > 0 ? (
-          <AvatarGrid
-            avatars={myAvatars}
-            is3d={false}
-            name="Gensis Moon Ape Lab"
-          />
-        ) : (
-          <div>You do not own any avatars yet.</div>
-        )}
-      </div>
-    </>
+    <GenesisPageContent
+      genesisAvatars={myAvatars}
+      wallet={wallet ?? ""}
+    />
   );
 }

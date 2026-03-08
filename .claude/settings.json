@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /Volumes/DATA/Code/web3/mooncontrol diff)"
+    ]
+  }
+}

@@ -8,6 +8,12 @@ const nextConfig = {
         port: "",
         pathname: "/static/**",
       },
+      {
+        protocol: "https",
+        hostname: "storage.moonapelab.io",
+        port: "",
+        pathname: "/mutants_images/**",
+      },
     ],
     minimumCacheTTL: 3600,
     unoptimized: process.env.NODE_ENV === "development",
