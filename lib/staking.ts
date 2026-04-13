@@ -55,7 +55,54 @@ export async function insertUser(user: NewUser) {
 }
 
 export async function stakeNFT(holding: NewHolding) {
-  const result = await db.insert(stakingHoldings).values(holding);
+  const result = await db
+    .insert(stakingHoldings)
+    .values(holding)
+    .onDuplicateKeyUpdate({
+      set: {
+        snapshotDate: holding.snapshotDate,
+        unstakedAt: null,
+      },
+    });
+  return result;
+}
+
+export async function unstakeNFT(
+  address: string,
+  contract: string,
+  tokenId: string
+) {
+  const currentMonth = holdingMonth(new Date());
+  const now = new Date();
+
+  const [holding] = await db
+    .select()
+    .from(stakingHoldings)
+    .where(
+      and(
+        eq(stakingHoldings.address, address),
+        eq(stakingHoldings.contract, contract),
+        eq(stakingHoldings.tokenId, tokenId),
+        eq(stakingHoldings.holdingMonth, currentMonth),
+        sql`${stakingHoldings.unstakedAt} IS NULL`
+      )
+    );
+
+  if (!holding) return;
+
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const daysThisPeriod = Math.floor(
+    (now.getTime() - holding.snapshotDate.getTime()) / msPerDay
+  );
+
+  const result = await db
+    .update(stakingHoldings)
+    .set({
+      unstakedAt: now,
+      stakedDays: (holding.stakedDays ?? 0) + daysThisPeriod,
+    })
+    .where(eq(stakingHoldings.holdingId, holding.holdingId));
+
   return result;
 }
 
@@ -221,7 +268,7 @@ export async function getClaimedRewards(address: string): Promise<Rewards[]> {
   return result;
 }
 
-export async function claimReward(address: string) {
+export async function claimReward(address: string, holdingMonth: string) {
   const today = new Date();
 
   return db.transaction(async (tx) => {
@@ -233,6 +280,7 @@ export async function claimReward(address: string) {
       .where(
         and(
           eq(stakingRewards.address, address),
+          eq(stakingRewards.holdingMonth, holdingMonth),
           eq(stakingRewards.claimStatus, "unclaimed"),
           lt(sql`${today}`, stakingRewards.claimExpiry)
         )

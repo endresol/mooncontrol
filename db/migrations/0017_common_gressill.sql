@@ -1,0 +1,1 @@
+ALTER TABLE `staking_holdings` ADD `staked_days` int DEFAULT 0 NOT NULL;

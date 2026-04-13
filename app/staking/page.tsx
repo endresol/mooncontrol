@@ -71,7 +71,7 @@ export default async function Staking() {
                       </span>
 
                       {new Date(reward.expiry) > new Date() ? (
-                        <ClaimButton size={"small"} wallet={wallet} />
+                        <ClaimButton size={"small"} wallet={wallet} holdingMonth={reward.holdingMonth} />
                       ) : (
                         <span>Expired</span>
                       )}

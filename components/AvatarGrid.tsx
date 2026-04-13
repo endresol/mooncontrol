@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 import AvatarCard from "./AvatarCard";
 import AvatarModal from "./AvatarModal";
-import { addHolding } from "@/app/staking/server_actions";
+import { addHolding, removeHolding } from "@/app/staking/server_actions";
 
 type avatar = {
   id: number;
@@ -23,9 +23,10 @@ interface AvatarCardProps {
   name: string;
 }
 
-const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name }) => {
+const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars: initialAvatars, is3d, collection, name }) => {
   const itemsPerPage = 10; // Number of items per page
 
+  const [avatars, setAvatars] = useState(initialAvatars);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedNFT, setSelectedNFT] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -83,14 +84,32 @@ const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name
     address: string,
     contract: string
   ) => {
-    console.log("StakeClick", tokenId, address);
-
     try {
       await addHolding(tokenId, address, contract);
-      // Optionally refresh the avatars list or update UI
+      setAvatars((prev) =>
+        prev.map((a) =>
+          a.id === tokenId ? { ...a, isStaked: true, stakedAt: new Date() } : a
+        )
+      );
     } catch (error) {
       console.error("Error staking token:", error);
-      // Handle error (e.g., show error message to user)
+    }
+  };
+
+  const UnstakeClick = async (
+    tokenId: number,
+    address: string,
+    contract: string
+  ) => {
+    try {
+      await removeHolding(tokenId, address, contract);
+      setAvatars((prev) =>
+        prev.map((a) =>
+          a.id === tokenId ? { ...a, isStaked: false, stakedAt: null } : a
+        )
+      );
+    } catch (error) {
+      console.error("Error unstaking token:", error);
     }
   };
 
@@ -185,6 +204,9 @@ const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name
               stakedAt={avatar.stakedAt}
               StakeClick={() =>
                 StakeClick(avatar.id, avatar.address, avatar.contract)
+              }
+              UnstakeClick={() =>
+                UnstakeClick(avatar.id, avatar.address, avatar.contract)
               }
             />
         ))}

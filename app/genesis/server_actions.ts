@@ -5,7 +5,8 @@ import { mainnet } from "viem/chains";
 import { mutantABI } from "@/abis/mutant";
 import { db } from "@/db";
 import { stakingHoldings } from "@/db/schema/stakingHoldings";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, sql, isNull } from "drizzle-orm";
+import { holdingMonth } from "@/lib/utils";
 
 const mutantAddress = process.env.NEXT_PUBLIC_MUTANT_CONTRACT as Address;
 
@@ -53,7 +54,9 @@ export async function getMutantNFTs(wallet: string): Promise<MutantNFT[]> {
     .where(
       and(
         eq(stakingHoldings.address, wallet),
-        eq(stakingHoldings.contract, mutantAddress)
+        eq(stakingHoldings.contract, mutantAddress),
+        eq(stakingHoldings.holdingMonth, holdingMonth(new Date())),
+        isNull(stakingHoldings.unstakedAt)
       )
     )
     .groupBy(stakingHoldings.tokenId);

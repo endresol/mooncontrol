@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, XCircle } from "lucide-react";
 
 type Collection = "genesis" | "3d" | "mutant";
 
@@ -13,6 +13,7 @@ interface AvatarCardProps {
   isStaked: boolean;
   stakedAt: Date | null;
   StakeClick: () => void;
+  UnstakeClick?: () => void;
 }
 
 const collectionLabels: Record<Collection, string> = {
@@ -35,6 +36,7 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
   isStaked,
   stakedAt,
   StakeClick,
+  UnstakeClick,
 }) => {
   const collection: Collection = collectionProp ?? (is3d ? "3d" : "genesis");
   const filepath = collectionPaths[collection];
@@ -48,9 +50,18 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
       <div className="absolute top-2 right-2 z-5">
         {isStaked ? (
           <div className="group relative">
-            <CheckCircle className="w-6 h-6 text-green-500" />
+            <CheckCircle className="w-6 h-6 text-green-500 group-hover:hidden" />
+            <button
+              className="hidden group-hover:flex w-6 h-6 items-center justify-center"
+              onClick={(e) => {
+                e.stopPropagation();
+                UnstakeClick?.();
+              }}
+            >
+              <XCircle className="w-6 h-6 text-red-500 hover:text-red-700" />
+            </button>
             <span className="absolute right-8 top-0.5 hidden group-hover:block bg-black text-white text-xs p-1 rounded whitespace-nowrap">
-              Staked: {stakedAt?.toString().slice(0, 10)}
+              Unstake
             </span>
           </div>
         ) : (

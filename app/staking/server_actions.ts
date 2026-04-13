@@ -4,6 +4,7 @@ import {
   insertUser,
   claimReward,
   stakeNFT,
+  unstakeNFT,
   NewHolding,
 } from "@/lib/staking";
 import { holdingMonth } from "@/lib/utils";
@@ -27,14 +28,20 @@ export async function optinStaking() {
   }
 }
 
-export async function claimStakingReward() {
+export async function claimStakingReward(
+  prevState: { success: boolean; error?: string },
+  formData: FormData
+) {
   const session = await getServerSession(options);
   const wallet = session?.user?.name;
 
   if (!wallet) return { success: false, error: "Not authenticated" };
 
+  const holdingMonth = formData.get("holdingMonth") as string;
+  if (!holdingMonth) return { success: false, error: "Missing holding month" };
+
   try {
-    await claimReward(wallet);
+    await claimReward(wallet, holdingMonth);
     revalidatePath("/");
     return { success: true };
   } catch (error) {
@@ -78,5 +85,36 @@ export async function addHolding(
   } catch (error) {
     console.error("addHolding failed:", error);
     return { success: false, error: "Failed to add holding" };
+  }
+}
+
+export async function removeHolding(
+  tokenId: number,
+  address: string,
+  contract: string
+) {
+  const session = await getServerSession(options);
+  const wallet = session?.user?.name;
+  if (!wallet) return { success: false, error: "Not authenticated" };
+
+  if (wallet.toLowerCase() !== address.toLowerCase()) {
+    return { success: false, error: "Address mismatch" };
+  }
+
+  if (!address.match(/^0x[a-fA-F0-9]{40}$/))
+    return { success: false, error: "Invalid address" };
+  if (!contract.match(/^0x[a-fA-F0-9]{40}$/))
+    return { success: false, error: "Invalid contract" };
+  if (!Number.isInteger(tokenId) || tokenId < 0)
+    return { success: false, error: "Invalid tokenId" };
+
+  try {
+    await unstakeNFT(address, contract, tokenId.toString());
+    revalidatePath("/genesis");
+    revalidatePath("/avatars");
+    return { success: true };
+  } catch (error) {
+    console.error("removeHolding failed:", error);
+    return { success: false, error: "Failed to remove holding" };
   }
 }

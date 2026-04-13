@@ -15,6 +15,8 @@ export const stakingHoldings = mysqlTable(
     tokenId: varchar("token_id", { length: 255 }).notNull(),
     snapshotDate: datetime("snapshot_date").notNull(),
     holdingMonth: varchar("holding_month", { length: 7 }).notNull(),
+    unstakedAt: datetime("unstaked_at"),
+    stakedDays: int("staked_days").notNull().default(0),
   },
   (table) => ({
     uniqueHolding: index("unique_holding_idx").on(

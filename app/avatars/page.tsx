@@ -5,8 +5,9 @@ import { options } from "../api/auth/[...nextauth]/options";
 
 import { db } from "../../db";
 import { avatar_owners } from "../../db/schema/avatar_owners";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, sql, isNull } from "drizzle-orm";
 import { stakingHoldings } from "../../db/schema/stakingHoldings";
+import { holdingMonth } from "@/lib/utils";
 
 import AvatarGrid from "@/components/AvatarGrid";
 
@@ -25,6 +26,7 @@ export default async function Avatars() {
 
   const wallet = session?.user?.name;
   let myAvatars: avatar[] = [];
+  const currentMonth = holdingMonth(new Date());
 
   if (wallet) {
     try {
@@ -41,7 +43,9 @@ export default async function Avatars() {
           and(
             eq(stakingHoldings.tokenId, avatar_owners.id),
             eq(stakingHoldings.address, avatar_owners.address),
-            eq(stakingHoldings.contract, contract as string)
+            eq(stakingHoldings.contract, contract as string),
+            eq(stakingHoldings.holdingMonth, currentMonth),
+            isNull(stakingHoldings.unstakedAt)
           )
         )
         .where(eq(avatar_owners.address, wallet))

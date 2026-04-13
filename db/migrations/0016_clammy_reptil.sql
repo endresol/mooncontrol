@@ -1,0 +1,1 @@
+ALTER TABLE `staking_holdings` ADD `unstaked_at` datetime;

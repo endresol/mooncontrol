@@ -5,7 +5,8 @@ import { options } from "../api/auth/[...nextauth]/options";
 import { db } from "../../db";
 import { nfts_apenft } from "../../db/schema/nfts_apenft";
 import { stakingHoldings } from "../../db/schema/stakingHoldings";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, sql, isNull } from "drizzle-orm";
+import { holdingMonth } from "@/lib/utils";
 
 import GenesisPageContent from "@/components/GenesisPageContent";
 
@@ -24,6 +25,8 @@ export default async function Genesis() {
   const wallet = session?.user?.name;
   let myAvatars: avatar[] = [];
 
+  const currentMonth = holdingMonth(new Date());
+
   if (wallet) {
     try {
       const data = await db
@@ -39,7 +42,9 @@ export default async function Genesis() {
           and(
             eq(stakingHoldings.tokenId, nfts_apenft.nft_id),
             eq(stakingHoldings.address, nfts_apenft.address),
-            eq(stakingHoldings.contract, contract as string)
+            eq(stakingHoldings.contract, contract as string),
+            eq(stakingHoldings.holdingMonth, currentMonth),
+            isNull(stakingHoldings.unstakedAt)
           )
         )
         .where(eq(nfts_apenft.address, wallet))

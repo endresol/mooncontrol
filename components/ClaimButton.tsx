@@ -23,6 +23,7 @@ function SubmitButton() {
 
 type props = {
   wallet: string | undefined | null;
+  holdingMonth: string;
   size?: "small" | "medium" | "large";
 };
 
@@ -32,6 +33,7 @@ export default function ClaimButton(props: props) {
   return (
     <form action={formAction}>
       <input type="hidden" name="wallet" value={props.wallet ?? ""} />
+      <input type="hidden" name="holdingMonth" value={props.holdingMonth} />
       <SubmitButton />
     </form>
   );

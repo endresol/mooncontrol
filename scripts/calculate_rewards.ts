@@ -141,15 +141,16 @@ const calculateRewardsForUser = async (
     );
 
     if (matchingToHolding) {
-      // Calculate months held
+      // Calculate days held — include accumulated days from stake/unstake cycles
+      const toDate =
+        matchingToHolding.unstakedAt ?? matchingToHolding.snapshotDate;
       const timeHeld =
-        matchingToHolding.snapshotDate.getTime() -
-        fromHolding.snapshotDate.getTime();
+        toDate.getTime() - fromHolding.snapshotDate.getTime();
 
       const millisecondsPerDay = 1000 * 60 * 60 * 24;
-      const daysBetween = timeHeld / millisecondsPerDay;
+      const currentPeriodDays = Math.floor(timeHeld / millisecondsPerDay);
 
-      const daysHeld = Math.floor(daysBetween);
+      const daysHeld = currentPeriodDays + (matchingToHolding.stakedDays ?? 0);
 
       // Calculate reward (you can adjust the reward formula)
       const baseReward = getReward(matchingToHolding.contract); // Base reward per month
