@@ -62,6 +62,7 @@ const GenesisPageContent: React.FC<GenesisPageContentProps> = ({
         </div>
       ) : hasAvatars ? (
         <AvatarGrid
+          key={activeCollection}
           avatars={avatars}
           collection={activeCollection === "genesis" ? "genesis" : "mutant"}
           name={

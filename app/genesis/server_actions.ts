@@ -18,6 +18,8 @@ type MutantNFT = {
 };
 
 export async function getMutantNFTs(wallet: string): Promise<MutantNFT[]> {
+  if (!wallet) return [];
+
   const client = createPublicClient({
     chain: mainnet,
     transport: http(process.env.NEXT_PUBLIC_NETWORK_RPC),

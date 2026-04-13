@@ -87,6 +87,66 @@ export const resources: Resource[] = [
       "https://storage.moonapelab.io/static/blender/ControlRoom/123-321-123-432-543-65352-Control Deck.blend",
     fileName: "Control Deck.blend",
   },
+  {
+    slug: "mal-banana",
+    title: "Blender Scene - Banana Beats",
+    description: "Downloadable Blender Scene - Banana Beats",
+    mainImage:
+      "https://storage.moonapelab.io/static/blender/BananaBeats/1-Banana_Beats_Behind_Bar.webp",
+    galleryImages: [
+      "https://storage.moonapelab.io/static/blender/BananaBeats/2-Banana_Beats_DJ_Booth.webp",
+      "https://storage.moonapelab.io/static/blender/BananaBeats/3-Banana_Beats_Bartap.webp",
+      "https://storage.moonapelab.io/static/blender/BananaBeats/4-Banana_Beats_Attendant_spot.webp",
+    ],
+    fileUrl:
+      "https://storage.moonapelab.io/static/blender/BananaBeats/45625-56582-45682-Banana_ Beats.blend",
+    fileName: "Banana Beats.blend",
+  },
+  {
+    slug: "mal-creative",
+    title: "Blender Scene - Creative Studio",
+    description: "Downloadable Blender Scene - Creative Studio",
+    mainImage:
+      "https://storage.moonapelab.io/static/blender/CreativeStudio/Creative_Studio_1a.webp",
+    galleryImages: [
+      "https://storage.moonapelab.io/static/blender/CreativeStudio/Creative_Studio_1b.webp",
+      "https://storage.moonapelab.io/static/blender/CreativeStudio/Creative_Studio_1c.webp",
+      "https://storage.moonapelab.io/static/blender/CreativeStudio/Creative_Studio_1g.webp",
+    ],
+    fileUrl:
+      "https://storage.moonapelab.io/static/blender/CreativeStudio/456465-45648-24546-Creative Studio.blend",
+    fileName: "Creative Studio.blend",
+  },
+  {
+    slug: "mal-dorms",
+    title: "Blender Scene - Dormitory",
+    description: "Downloadable Blender Scene - Dormitory",
+    mainImage:
+      "https://storage.moonapelab.io/static/blender/Dormitory/Dorm_Chill_Area_1b.webp",
+    galleryImages: [
+      "https://storage.moonapelab.io/static/blender/Dormitory/Dorm_Chill_Area_1a.webp",
+      "https://storage.moonapelab.io/static/blender/Dormitory/Dorm_Bunks_1f.webp",
+      "https://storage.moonapelab.io/static/blender/Dormitory/Dorm_Bunks_1c.webp",
+    ],
+    fileUrl:
+      "https://storage.moonapelab.io/static/blender/Dormitory/85446-4448-6554-63-Dormitory.blend",
+    fileName: "Dormitory.blend",
+  },
+  {
+    slug: "mal-ailab",
+    title: "Blender Scene - AI Lab",
+    description: "Downloadable Blender Scene - AI Lab",
+    mainImage:
+      "https://storage.moonapelab.io/static/blender/AiLab/Test_Room_1a.webp",
+    galleryImages: [
+      "https://storage.moonapelab.io/static/blender/AiLab/Test_Room_1b.webp",
+      "https://storage.moonapelab.io/static/blender/AiLab/Test_Room_1c.webp",
+      "https://storage.moonapelab.io/static/blender/AiLab/Test_Room_1d.webp",
+    ],
+    fileUrl:
+      "https://storage.moonapelab.io/static/blender/AiLab/4564-6584-5658-658-Ai Lab.blend",
+    fileName: "Ai Lab.blend",
+  },
 ];
 
 export function getResourceBySlug(slug: string): Resource | undefined {
