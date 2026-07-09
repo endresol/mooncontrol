@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import { buttonVariants } from "@/components/ui/button";
-import Link from "next/link";
 
 import { optinStaking } from "@/app/staking/server_actions";
 import { useFormStatus } from "react-dom";
@@ -14,7 +12,7 @@ function SubmitButton() {
   return (
     <button
       type="submit"
-      className="uppercase text-2xl border-2 border-bison-200 text-bison-300 rounded-xl py-2 px-4 hover:bg-bison-200 hover:text-bison-500"
+      className="uppercase font-display font-bold text-[13px] tracking-[0.03em] text-[oklch(0.12_0.01_260)] px-7 py-3 rounded-full bg-gradient-to-br from-[oklch(0.7_0.13_200)] to-[oklch(0.65_0.16_300)] disabled:opacity-50"
       aria-disabled={pending}
     >
       Stake Now

@@ -1,17 +1,10 @@
 // components/Footer.tsx
-import FooterAuth from "./FooterAuth";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto z-30">
-      <div className="footer-content text-white p-6 flex justify-between items-center ">
-        <FooterAuth />
-        <div className="flex flex-col items-center z-20">
-          <span className="text-4xl font-bold mb-1">STUDIO</span>
-          <a href="https://moonapelab.io" className="text-white text-4xl">
-            moonapelab.io
-          </a>
-        </div>
+    <footer className="relative z-10 mt-auto border-t border-white/[0.06]">
+      <div className="max-w-[1240px] mx-auto px-8 py-6 flex flex-col items-center">
+        <span className="font-display font-bold text-foreground">STUDIO</span>
       </div>
     </footer>
   );

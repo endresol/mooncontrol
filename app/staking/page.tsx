@@ -2,6 +2,7 @@ import React from "react";
 import OptinButton from "@/components/OptinButton";
 import ClaimButton from "@/components/ClaimButton";
 import ButtonInfo from "@/components/ButtonInfo";
+import ClaimedRewardsCard from "@/components/ClaimedRewardsCard";
 
 import {
   getClaimableRewards,
@@ -17,145 +18,112 @@ export default async function Staking() {
   const session = await getServerSession(options);
 
   const wallet = session?.user?.name;
-  console.log("this wallet", wallet);
   const staker = await isStaker(wallet ?? "");
-  console.log("staker: ", staker);
 
   const rewards: Rewards[] = await getClaimableRewards(wallet ?? "");
   const claimed: Rewards[] = await getClaimedRewards(wallet ?? "");
 
+  const unclaimedTotal = (
+    rewards.reduce((sum, r) => sum + r.total, 0) / 100
+  ).toFixed(2);
+
   return (
-    <>
-      <div className="w-full page-bg bg-staking">
-        <div className="flex flex-col relative z-10 items-center justify-center gap-8 min-w-[1100px]">
-          <div className="min-w-[1100px]">
-            <div className="card p-4 bg-white text-bison-500 shadow-sm rounded-lg flex justify-between items-center">
-              <div>
-                <h2 className="text-xl uppercase">Step 1 - Opt-in</h2>
-                {!staker ? (
-                  <>
-                    <div className="text-center pt-4">
-                      <OptinButton wallet={wallet} />
-                    </div>
-                  </>
-                ) : (
-                  <p>Congratulations - you’re all set!</p>
-                )}
-              </div>
-              <ButtonInfo />
+    <div className="max-w-[1240px] mx-auto px-8 py-12 flex flex-col gap-5">
+      <div className="font-display font-bold text-[28px] tracking-[-0.01em] text-brand uppercase">
+        Staking
+      </div>
+
+      {/* Step 1 */}
+      <div className="bg-card/70 border border-border/[0.07] rounded-2xl px-7 py-6 flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <div className="font-sans font-semibold text-[13px] tracking-[0.06em] text-brand uppercase">
+            Step 1 · Opt-in
+          </div>
+          {!staker ? (
+            <div className="pt-3">
+              <OptinButton wallet={wallet} />
+            </div>
+          ) : (
+            <p className="text-[15px] text-[oklch(0.85_0.005_260)] mt-1.5">
+              Congratulations — you&rsquo;re all set!
+            </p>
+          )}
+        </div>
+        <ButtonInfo />
+      </div>
+
+      {/* Step 2 */}
+      <div className="bg-card/70 border border-border/[0.07] rounded-2xl px-7 py-6">
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-5">
+          <div>
+            <div className="font-sans font-semibold text-[13px] tracking-[0.06em] text-brand uppercase">
+              Step 2 · Unclaimed Earnings
+            </div>
+            <div className="font-display text-[34px] font-bold mt-2 text-foreground">
+              {unclaimedTotal}{" "}
+              <span className="text-base text-[oklch(0.6_0.01_260)] font-medium">
+                $MAD
+              </span>
             </div>
           </div>
-          <div className="min-w-[1100px]">
-            <div className="card px-4 py-6 bg-white text-bison-500 shadow-sm rounded-lg min-h-[100px]">
-              <h2 className="text-xl uppercase">Step 2 - Unclaimed Earnings</h2>
+          <ClaimButton wallet={wallet} />
+        </div>
 
-              {rewards.length > 0 ? (
-                <div className="grid grid-rows-1 gap-2">
-                  {rewards.map((reward, index) => (
-                    <div className="grid grid-cols-7" key={index}>
-                      <span className="">Period: {reward.holdingMonth}: </span>
-                      <span className="">
-                        2Ds: {(reward.genesis / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        3Ds: {(reward.avatar / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        Pairs: {(reward.matchbonus / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        Mutants: {(reward.mutant / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        {(reward.total / 100).toFixed(2)}
-                      </span>
-
-                      {new Date(reward.expiry) > new Date() ? (
-                        <ClaimButton size={"small"} wallet={wallet} />
-                      ) : (
-                        <span>Expired</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <span>No unclaimed rewards</span>
-              )}
+        {rewards.length > 0 ? (
+          <div>
+            <div className="grid grid-cols-6 gap-3 px-1 py-2 text-[11px] tracking-[0.04em] text-[oklch(0.5_0.01_260)] font-semibold border-t border-white/[0.06]">
+              <div>PERIOD</div>
+              <div>2Ds</div>
+              <div>3Ds</div>
+              <div>PAIRS</div>
+              <div>MUTANTS</div>
+              <div>STATUS</div>
             </div>
-          </div>
-          <div className="min-w-[1100px]">
-            <div className="card px-4 py-6 bg-white text-bison-500 shadow-sm rounded-lg min-h-[100px]">
-              <h2 className="text-xl uppercase">Step 3 - Claimed earnings</h2>
-              {claimed.length > 0 ? (
-                <div className="grid grid-rows-1">
-                  {claimed.map((claim, index) => (
-                    <div className="grid grid-cols-6" key={index}>
-                      <span className="">Period: {claim.holdingMonth}: </span>
-                      <span className="">
-                        2Ds: {(claim.genesis / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        3Ds: {(claim.avatar / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        Pairs: {(claim.matchbonus / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        Mutants: {(claim.mutant / 100).toFixed(2)}
-                      </span>
-                      <span className="">
-                        Total $MAD: {(claim.total / 100).toFixed(2)}
-                      </span>
-                    </div>
-                  ))}
-                  <div className="grid grid-cols-6   justify-between w-full font-bold">
-                    <span>Total Claimed:</span>
-                    <span>
-                      2Ds:{" "}
-                      {(
-                        claimed.reduce((acc, claim) => acc + claim.genesis, 0) /
-                        100
-                      ).toFixed(2)}
-                    </span>
-                    <span>
-                      3Ds:{" "}
-                      {(
-                        claimed.reduce((acc, claim) => acc + claim.avatar, 0) /
-                        100
-                      ).toFixed(2)}
-                    </span>
-                    <span>
-                      Pairs:{" "}
-                      {(
-                        claimed.reduce(
-                          (acc, claim) => acc + claim.matchbonus,
-                          0
-                        ) / 100
-                      ).toFixed(2)}
-                    </span>
-                    <span>
-                      Mutants:{" "}
-                      {(
-                        claimed.reduce((acc, claim) => acc + claim.mutant, 0) /
-                        100
-                      ).toFixed(2)}
-                    </span>
-                    <span>
-                      Total $MAD:{" "}
-                      {(
-                        claimed.reduce((acc, claim) => acc + claim.total, 0) /
-                        100
-                      ).toFixed(2)}
-                    </span>
+            {rewards.map((reward, index) => {
+              const isActive = new Date(reward.expiry) > new Date();
+              return (
+                <div
+                  className="grid grid-cols-6 gap-3 px-1 py-2.5 text-[13px] border-t border-white/[0.05]"
+                  key={index}
+                >
+                  <div className="text-[oklch(0.85_0.005_260)] font-medium">
+                    {reward.holdingMonth}
+                  </div>
+                  <div className="text-[oklch(0.65_0.01_260)]">
+                    {(reward.genesis / 100).toFixed(2)}
+                  </div>
+                  <div className="text-[oklch(0.65_0.01_260)]">
+                    {(reward.avatar / 100).toFixed(2)}
+                  </div>
+                  <div className="text-[oklch(0.65_0.01_260)]">
+                    {(reward.matchbonus / 100).toFixed(2)}
+                  </div>
+                  <div className="text-[oklch(0.65_0.01_260)]">
+                    {(reward.mutant / 100).toFixed(2)}
+                  </div>
+                  <div
+                    className="text-[11px] tracking-[0.04em] font-semibold self-center"
+                    style={{
+                      color: isActive
+                        ? "oklch(0.75 0.14 150)"
+                        : "oklch(0.55 0.01 260)",
+                    }}
+                  >
+                    {isActive ? "ACTIVE" : "EXPIRED"}
                   </div>
                 </div>
-              ) : (
-                <p>No claimed rewards</p>
-              )}
-            </div>
+              );
+            })}
           </div>
-        </div>
+        ) : (
+          <span className="text-[oklch(0.62_0.01_260)] text-sm">
+            No unclaimed rewards
+          </span>
+        )}
       </div>
-    </>
+
+      {/* Step 3 */}
+      <ClaimedRewardsCard claimed={claimed} />
+    </div>
   );
 }

@@ -21,7 +21,7 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 justify-center",
         ghost: "hover:bg-accent hover:text-accent-foreground justify-center",
         link: "text-primary underline-offset-4 hover:underline justify-center",
-        mal: "bg-white text-bison-300 uppercase font-bold",
+        mal: "bg-primary text-primary-foreground uppercase font-bold",
       },
       size: {
         default: "h-10 px-4 py-2",

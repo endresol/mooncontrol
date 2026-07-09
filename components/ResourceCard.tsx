@@ -7,7 +7,7 @@ interface ResourceCardProps {
   resource: ResourceInfo;
   isLoggedIn: boolean;
   isHolder: boolean;
-  onImageClick: (imageUrl: string) => void;
+  onImageClick: (index: number) => void;
 }
 
 const ResourceCard: React.FC<ResourceCardProps> = ({
@@ -20,13 +20,13 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
   const openSeaUrl = "https://opensea.io/collection/moon-ape-lab-3d";
 
   return (
-    <div className="bg-white shadow-lg overflow-hidden border-white border-8 rounded-2xl">
+    <div className="bg-card/70 border border-border/[0.07] rounded-2xl overflow-hidden h-full flex flex-col">
       <div
         className="cursor-pointer"
-        onClick={() => onImageClick(resource.mainImage)}
+        onClick={() => onImageClick(0)}
       >
         <Image
-          className="object-cover w-full aspect-video rounded-xl"
+          className="object-cover w-full aspect-video"
           src={resource.mainImage}
           alt={resource.title}
           width={600}
@@ -34,12 +34,12 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
         />
       </div>
 
-      <div className="flex gap-2 mt-2 px-1">
+      <div className="flex gap-2 mt-2 px-2">
         {resource.galleryImages.map((img, i) => (
           <div
             key={i}
             className="flex-1 cursor-pointer rounded-lg overflow-hidden hover:opacity-80 transition-opacity"
-            onClick={() => onImageClick(img)}
+            onClick={() => onImageClick(i + 1)}
           >
             <Image
               className="object-cover w-full aspect-square rounded-lg"
@@ -52,15 +52,15 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
         ))}
       </div>
 
-      <div className="p-4">
-        <h2 className="text-xl font-semibold text-bison-500">
+      <div className="p-4 flex flex-col flex-1">
+        <h2 className="font-display text-xl font-semibold text-foreground uppercase">
           {resource.title}
         </h2>
 
         {canDownload ? (
           <a
             href={`/api/download/resource/${resource.slug}`}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-bison-500 text-white rounded-xl hover:bg-bison-600 transition-colors"
+            className="mt-auto pt-4 inline-flex items-center gap-2 px-5 py-2.5 font-display font-bold text-[13px] tracking-[0.03em] uppercase text-[oklch(0.12_0.01_260)] bg-brand self-start"
           >
             <FiDownload />
             Download
@@ -70,7 +70,7 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
             href={openSeaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-bison-500 text-white rounded-xl hover:bg-bison-600 transition-colors"
+            className="mt-auto pt-4 inline-flex items-center gap-2 px-5 py-2.5 font-display font-bold text-[13px] tracking-[0.03em] uppercase text-[oklch(0.12_0.01_260)] bg-brand self-start"
           >
             Get your 3D Avatar
           </a>

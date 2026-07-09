@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
+import { Check } from "lucide-react";
 
 type Collection = "genesis" | "3d" | "mutant";
 
@@ -42,40 +42,45 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
 
   return (
     <div
-      className="relative bg-white shadow-lg overflow-hidden m-4 border-white border-8 rounded-2xl cursor-pointer transition-all duration-300 hover:scale-105 max-w-72"
+      className="bg-card/70 border border-border/[0.07] rounded-2xl overflow-hidden cursor-pointer transition-transform duration-200 hover:-translate-y-1"
       onClick={onClick}
     >
-      <div className="absolute top-2 right-2 z-5">
-        {isStaked ? (
-          <div className="group relative">
-            <CheckCircle className="w-6 h-6 text-green-500" />
-            <span className="absolute right-8 top-0.5 hidden group-hover:block bg-black text-white text-xs p-1 rounded whitespace-nowrap">
-              Staked: {stakedAt?.toString().slice(0, 10)}
-            </span>
-          </div>
-        ) : (
-          <button
-            className="w-6 h-6 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm font-medium text-gray-900 hover:text-gray-400"
-            onClick={(e) => {
-              e.stopPropagation();
-              StakeClick();
-            }}
-          >
-            S
-          </button>
-        )}
+      <div className="relative aspect-square bg-[oklch(0.21_0.02_260)]">
+        <Image
+          className="object-cover w-full h-full"
+          src={`${filepath}/${apeId}.png`}
+          alt={`Moon Ape Lab ${label} Avatar`}
+          width={400}
+          height={400}
+        />
+        <div className="absolute top-2.5 right-2.5 z-10">
+          {isStaked ? (
+            <div className="group relative w-[22px] h-[22px] rounded-full flex items-center justify-center border-[1.5px] border-[oklch(0.7_0.13_200)] bg-[oklch(0.7_0.13_200)]">
+              <Check className="w-3.5 h-3.5 text-[oklch(0.12_0.01_260)]" strokeWidth={3} />
+              <span className="absolute right-7 top-0.5 hidden group-hover:block bg-black text-white text-xs p-1 rounded whitespace-nowrap">
+                Staked: {stakedAt?.toString().slice(0, 10)}
+              </span>
+            </div>
+          ) : (
+            <button
+              className="w-[22px] h-[22px] rounded-full border border-white/30 bg-black/30 hover:bg-white/10 flex items-center justify-center text-[11px] font-semibold text-white transition-colors"
+              onClick={(e) => {
+                e.stopPropagation();
+                StakeClick();
+              }}
+            >
+              S
+            </button>
+          )}
+        </div>
       </div>
-      <Image
-        className="object-cover w-full aspect-square rounded-xl"
-        src={`${filepath}/${apeId}.png`}
-        alt={`Moon Ape Lab ${label} Avatar`}
-        width={400}
-        height={400}
-      />
-      <div className="p-2">
-        <h2 className="text-l font-semibold text-left text-bison-500">
-          {`${label} #${apeId}`}
-        </h2>
+      <div className="p-3.5">
+        <div className="font-display font-semibold text-sm text-foreground">
+          {label}
+        </div>
+        <div className="text-[oklch(0.6_0.01_260)] text-xs mt-0.5">
+          #{apeId}
+        </div>
       </div>
     </div>
   );

@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import { buttonVariants } from "@/components/ui/button";
-import Link from "next/link";
 
 import { claimStakingReward } from "@/app/staking/server_actions";
 import { useFormStatus } from "react-dom";
@@ -13,7 +11,7 @@ function SubmitButton() {
   return (
     <button
       type="submit"
-      className="uppercase text-s border-2 border-bison-200 text-bison-300 rounded-xl py-1 px-2 hover:bg-bison-200 hover:text-bison-500"
+      className="uppercase font-display font-bold text-[13px] tracking-[0.03em] text-[oklch(0.12_0.01_260)] px-7 py-3 bg-brand disabled:opacity-50"
       aria-disabled={pending}
     >
       Claim

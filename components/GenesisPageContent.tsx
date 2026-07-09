@@ -47,15 +47,15 @@ const GenesisPageContent: React.FC<GenesisPageContentProps> = ({
   const hasAvatars = isLoading || avatars.length > 0;
 
   return (
-    <div className="w-full page-bg bg-avatar">
-      <div className="container mx-auto flex justify-center pt-4 pb-2">
+    <div className="w-full">
+      <div className="max-w-[1240px] mx-auto px-8 pt-8 pb-1">
         <CollectionToggle
           activeCollection={activeCollection}
           onChange={handleToggle}
         />
       </div>
       {isLoading ? (
-        <div className="container mx-auto grid xl:grid-cols-5 lg:grid-cols-4 md:grid-cols-3 gap-2 grid-cols-2">
+        <div className="max-w-[1240px] mx-auto px-8 grid gap-5 grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
           {Array.from({ length: 6 }).map((_, i) => (
             <AvatarCardSkeleton key={i} />
           ))}
@@ -72,7 +72,7 @@ const GenesisPageContent: React.FC<GenesisPageContentProps> = ({
           }
         />
       ) : (
-        <div className="container mx-auto text-center py-8">
+        <div className="max-w-[1240px] mx-auto px-8 text-center py-8 text-[oklch(0.62_0.01_260)]">
           {activeCollection === "genesis"
             ? "You do not own any genesis NFTs yet."
             : "You do not own any mutant NFTs yet."}

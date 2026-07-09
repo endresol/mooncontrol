@@ -34,7 +34,7 @@ export default async function Resources() {
   const resourceList = getResourcesForClient();
 
   return (
-    <div className="w-full page-bg bg-resources">
+    <div className="w-full max-w-[1240px] mx-auto px-8 py-12">
       <ResourceGrid
         resources={resourceList}
         isLoggedIn={isLoggedIn}

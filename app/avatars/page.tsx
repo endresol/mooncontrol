@@ -66,18 +66,18 @@ export default async function Avatars() {
   }
 
   return (
-    <>
-      <div className="w-full page-bg bg-avatar">
-        {myAvatars.length > 0 ? (
-          <AvatarGrid
-            avatars={myAvatars}
-            is3d={true}
-            name="3D Moon Ape Lab Avatar"
-          />
-        ) : (
-          <div>You do not own any avatars yet.</div>
-        )}
-      </div>
-    </>
+    <div className="w-full pt-8 pb-12">
+      {myAvatars.length > 0 ? (
+        <AvatarGrid
+          avatars={myAvatars}
+          is3d={true}
+          name="3D Moon Ape Lab Avatar"
+        />
+      ) : (
+        <div className="max-w-[1240px] mx-auto px-8 text-[oklch(0.62_0.01_260)]">
+          You do not own any avatars yet.
+        </div>
+      )}
+    </div>
   );
 }

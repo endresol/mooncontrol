@@ -2,10 +2,14 @@ import React from "react";
 
 export default function Profile() {
   return (
-    <div className="w-full page-bg bg-profile">
-      <div className="container mx-auto text-bison-800">
-        <h2 className="text-2xl">Profile</h2>
-        <div>We are working on it! Check back soon</div>
+    <div className="w-full">
+      <div className="max-w-[1240px] mx-auto px-8 py-12">
+        <h2 className="font-display text-2xl font-bold text-brand uppercase">
+          Profile
+        </h2>
+        <div className="text-muted-foreground mt-2">
+          We are working on it! Check back soon
+        </div>
       </div>
     </div>
   );

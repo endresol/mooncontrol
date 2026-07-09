@@ -29,10 +29,8 @@ const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedNFT, setSelectedNFT] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState(1);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [animationDirection, setAnimationDirection] = useState<"next" | "prev">(
-    "next"
-  );
+  const [phase, setPhase] = useState<"idle" | "out" | "in">("idle");
+  const [direction, setDirection] = useState<"next" | "prev">("next");
 
   // Calculate the start and end indices of items for the current page
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -44,28 +42,33 @@ const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name
   // Calculate the total number of pages
   const totalPages = Math.ceil(avatars.length / itemsPerPage);
 
-  const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
-  };
+  const handlePageChange = (dir: "next" | "prev") => {
+    if (phase !== "idle") return; // Prevent triggering animation mid-transition
+    const canGo = dir === "next" ? currentPage < totalPages : currentPage > 1;
+    if (!canGo) return;
 
-  const handlePreviousPage = () => {
-    if (currentPage > 1) setCurrentPage((prev) => prev - 1);
-  };
-
-  const handlePageChange = (direction: "next" | "prev") => {
-    if (isAnimating) return; // Prevent triggering animation mid-transition
-    setIsAnimating(true);
-    setAnimationDirection(direction);
+    setDirection(dir);
+    setPhase("out"); // fade + slide the current page out
 
     setTimeout(() => {
-      setIsAnimating(false);
-      setCurrentPage((prev) =>
-        direction === "next"
-          ? Math.min(prev + 1, totalPages)
-          : Math.max(prev - 1, 1)
-      );
-    }, 500); // Match the animation duration
+      setCurrentPage((prev) => (dir === "next" ? prev + 1 : prev - 1));
+      setPhase("in"); // new items mounted, still hidden/offset
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setPhase("idle")); // fade + slide in
+      });
+    }, 200);
   };
+
+  const gridTransitionClass =
+    phase === "idle"
+      ? "opacity-100 translate-x-0"
+      : phase === "out"
+        ? direction === "next"
+          ? "opacity-0 -translate-x-4"
+          : "opacity-0 translate-x-4"
+        : direction === "next"
+          ? "opacity-0 translate-x-4"
+          : "opacity-0 -translate-x-4";
 
   const openModal = (tokenid: number) => {
     if (is3d) {
@@ -95,84 +98,39 @@ const AvatarGrid: React.FC<AvatarCardProps> = ({ avatars, is3d, collection, name
   };
 
   return (
-    <div className="container mx-auto">
-      <div className="flex justify-between items-center">
-        {/* Prev Button */}
+    <div className="max-w-[1240px] mx-auto px-8">
+      <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
         <div>
+          <div className="font-display font-bold text-[28px] tracking-[-0.01em] text-foreground uppercase">
+            {name}
+          </div>
+          <div className="text-[oklch(0.62_0.01_260)] text-sm mt-1">
+            Total {avatars.length} NFTs
+          </div>
+        </div>
+        <div className="flex gap-2.5">
           <button
-            disabled={currentPage === 1 || isAnimating}
-            onClick={() => {
-              handlePageChange("prev");
-            }}
-            className={`w-24 h-24 flex items-center justify-center bg-white text-bison-300 rounded-full shadow-lg hover:text-bison-600 focus:outline-none focus:ring-2 focus:ring-bison-300 ${
+            disabled={currentPage === 1 || phase !== "idle"}
+            onClick={() => handlePageChange("prev")}
+            className={`w-10 h-10 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[oklch(0.8_0.01_260)] hover:bg-white/[0.08] hover:text-foreground transition-colors ${
               currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              className="w-24 h-24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 19l-7-7 7-7"
-              />
-              <path
-                d="M6 12 H18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            ←
           </button>
-        </div>
-        <div className="text-center text-bison-600 text-xl align-bottom">
-          Total {name} NFTs: {avatars.length}
-        </div>
-        {/* Next Button */}
-        <div>
           <button
-            disabled={currentPage === totalPages || isAnimating}
+            disabled={currentPage === totalPages || phase !== "idle"}
             onClick={() => handlePageChange("next")}
-            className={`w-24 h-24 flex items-center justify-center bg-white text-bison-300 rounded-full shadow-lg hover:text-bison-600 focus:outline-none focus:ring-2 focus:ring-bison-300 ${
+            className={`w-10 h-10 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[oklch(0.8_0.01_260)] hover:bg-white/[0.08] hover:text-foreground transition-colors ${
               currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              className="w-24 h-24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 5l7 7-7 7"
-              />
-              <path
-                d="M6 12 H18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            →
           </button>
         </div>
       </div>
       <div
-        className={`grid xl:grid-cols-5 lg:grid-cols-4 md:grid-cols-3 gap-2 grid-cols-2 transition-transform duration-500 ${
-          isAnimating
-            ? animationDirection === "next"
-              ? "-translate-x-full"
-              : "translate-x-full"
-            : "translate-x-0"
-        }`}
+        className={`grid gap-5 grid-cols-[repeat(auto-fill,minmax(200px,1fr))] transition-all duration-200 ease-out ${gridTransitionClass}`}
       >
         {currentItems.map((avatar) => (
             <AvatarCard

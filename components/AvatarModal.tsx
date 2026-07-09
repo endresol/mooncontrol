@@ -4,7 +4,7 @@ import Image from "next/image";
 import Modal from "./Modal";
 
 import { buttonVariants } from "@/components/ui/button";
-import { FiDownload } from "react-icons/fi";
+import { FiDownload, FiArrowRight } from "react-icons/fi";
 import Link from "next/link";
 
 interface AvatarModalProps {
@@ -32,21 +32,22 @@ const AvatarModal: React.FC<AvatarModalProps> = ({
         </div>
         <div className="w-1/3 p-4 flex flex-col justify-between text-center">
           <div>
-            <h2 className="text-3xl">Moon Ape 3D Avatar</h2>
-            <div className="text-4xl">#{avatarId}</div>
+            <h2 className="text-3xl text-foreground uppercase">
+              Moon Ape 3D <span className="text-brand">Avatar</span>
+            </h2>
+            <div className="text-4xl text-foreground">#{avatarId}</div>
           </div>
           <div className="flex flex-col gap-4">
-            <div>Downloads: </div>
-            <p className="text-xs">The MoonApeLab file is over 500Mb</p>
+            <div className="text-foreground">Downloads: </div>
             <Link
               className={`text-xl gap-4 ${buttonVariants({
                 variant: "outline",
                 size: "lg",
               })}`}
-              href={`/api/download/LAB`}
+              href="/resources"
             >
               MAL LAB file
-              <FiDownload size={24} />
+              <FiArrowRight size={24} />
             </Link>
 
             <Link
@@ -60,7 +61,7 @@ const AvatarModal: React.FC<AvatarModalProps> = ({
               <FiDownload size={24} />
             </Link>
             <Link
-              className="text-sm hover:underline"
+              className="text-sm text-muted-foreground hover:text-foreground hover:underline"
               href="/Moon Ape Lab IP Licensing Agreement.pdf"
             >
               License agreement

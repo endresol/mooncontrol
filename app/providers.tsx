@@ -24,7 +24,7 @@ import { createConfig } from "wagmi";
 
 import {
   RainbowKitProvider,
-  lightTheme,
+  darkTheme,
 } from "@rainbow-me/rainbowkit";
 
 import { createClient, http } from "viem";
@@ -79,9 +79,9 @@ export function Providers({
           >
             <RainbowKitProvider
               modalSize="compact"
-              theme={lightTheme({
-                accentColor: "#ffffff",
-                accentColorForeground: "#bcb49f",
+              theme={darkTheme({
+                accentColor: "oklch(0.7 0.13 200)",
+                accentColorForeground: "oklch(0.12 0.01 260)",
                 borderRadius: "large",
               })}
             >

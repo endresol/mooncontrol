@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import localFont from "next/font/local";
+import { Inter, Space_Grotesk, Bebas_Neue } from "next/font/google";
 
 import { getServerSession } from "next-auth";
 import { options } from "@/app/api/auth/[...nextauth]/options";
@@ -11,7 +11,21 @@ import "@rainbow-me/rainbowkit/styles.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const myFont = localFont({ src: "../public/Swiss721Black.ttf" });
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+});
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+});
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bebas-neue",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thestudio.moonapelab.io"),
@@ -27,12 +41,16 @@ export default async function RootLayout({
   const session = await getServerSession(options);
 
   return (
-    <html lang="en" className={`${myFont.className}`}>
-      <body className={`bg-none`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${bebasNeue.variable}`}
+    >
+      <body className="bg-none">
         <Providers session={session}>
-          <div className="flex flex-col min-h-screen text-white">
+          <div className="studio-shell flex flex-col text-foreground font-sans">
+            <div className="studio-glow" />
             <Navbar />
-            <div className="flex-1 p-4">{children}</div>
+            <div className="flex-1 relative z-10">{children}</div>
             <Footer />
           </div>
         </Providers>

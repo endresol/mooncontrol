@@ -19,7 +19,7 @@ export async function optinStaking() {
 
   try {
     await insertUser({ address: wallet });
-    revalidatePath("/");
+    revalidatePath("/staking");
     return { success: true };
   } catch (error) {
     console.error("optinStaking failed:", error);
@@ -35,7 +35,7 @@ export async function claimStakingReward() {
 
   try {
     await claimReward(wallet);
-    revalidatePath("/");
+    revalidatePath("/staking");
     return { success: true };
   } catch (error) {
     console.error("claimStakingReward failed:", error);
@@ -73,7 +73,8 @@ export async function addHolding(
 
   try {
     await stakeNFT(holding);
-    revalidatePath("/");
+    revalidatePath("/avatars");
+    revalidatePath("/genesis");
     return { success: true };
   } catch (error) {
     console.error("addHolding failed:", error);
