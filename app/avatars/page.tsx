@@ -2,6 +2,7 @@ import React from "react";
 
 import { getServerSession } from "next-auth";
 import { options } from "../api/auth/[...nextauth]/options";
+import LoginRequired from "@/components/LoginRequired";
 
 import { db } from "../../db";
 import { avatar_owners } from "../../db/schema/avatar_owners";
@@ -24,6 +25,11 @@ export default async function Avatars() {
   const session = await getServerSession(options);
 
   const wallet = session?.user?.name;
+
+  if (!wallet) {
+    return <LoginRequired message="Connect your wallet to view your 3D avatars." />;
+  }
+
   let myAvatars: avatar[] = [];
 
   if (wallet) {

@@ -11,7 +11,7 @@ function SubmitButton() {
   return (
     <button
       type="submit"
-      className="uppercase font-display font-bold text-[13px] tracking-[0.03em] text-[oklch(0.12_0.01_260)] px-7 py-3 bg-brand disabled:opacity-50"
+      className="border border-brand bg-brand text-[oklch(0.12_0.01_260)] hover:brightness-110 rounded-full px-5 py-2.5 font-display font-semibold text-xs tracking-[0.03em] uppercase transition disabled:opacity-50"
       aria-disabled={pending}
     >
       Claim

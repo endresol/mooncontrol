@@ -12,7 +12,7 @@ function SubmitButton() {
   return (
     <button
       type="submit"
-      className="uppercase font-display font-bold text-[13px] tracking-[0.03em] text-[oklch(0.12_0.01_260)] px-7 py-3 rounded-full bg-gradient-to-br from-[oklch(0.7_0.13_200)] to-[oklch(0.65_0.16_300)] disabled:opacity-50"
+      className="border border-white/[0.14] text-[oklch(0.8_0.01_260)] hover:bg-white/[0.08] hover:text-foreground rounded-full px-5 py-2.5 font-display font-semibold text-xs tracking-[0.03em] uppercase transition-colors disabled:opacity-50"
       aria-disabled={pending}
     >
       Stake Now

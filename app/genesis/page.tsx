@@ -1,6 +1,7 @@
 import React from "react";
 import { getServerSession } from "next-auth";
 import { options } from "../api/auth/[...nextauth]/options";
+import LoginRequired from "@/components/LoginRequired";
 
 import { db } from "../../db";
 import { nfts_apenft } from "../../db/schema/nfts_apenft";
@@ -22,6 +23,11 @@ const contract = process.env.NEXT_PUBLIC_GENESIS_CONTRACT;
 export default async function Genesis() {
   const session = await getServerSession(options);
   const wallet = session?.user?.name;
+
+  if (!wallet) {
+    return <LoginRequired message="Connect your wallet to view your Genesis apes." />;
+  }
+
   let myAvatars: avatar[] = [];
 
   if (wallet) {

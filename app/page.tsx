@@ -40,8 +40,8 @@ export default async function Home() {
           Your <span className="text-brand">Moon Ape</span> Command Center
         </h1>
         <p className="text-[oklch(0.62_0.01_260)] mt-4">
-          Manage your collection, claim staking rewards, and grow your
-          holdings — all in one place.
+          Manage your collection, claim staking rewards, and download resources
+          - all in one place.
         </p>
       </div>
 
@@ -92,8 +92,7 @@ export default async function Home() {
                 <span className="text-brand">Log In</span>
               </div>
               <p className="text-[oklch(0.62_0.01_260)] text-sm mt-2 flex-1">
-                Connect your wallet to view your collection and staking
-                rewards.
+                Connect your wallet to view your collection and staking rewards.
               </p>
               <div className="mt-5">
                 <HomeLoginButton />

@@ -13,11 +13,17 @@ import {
 
 import { getServerSession } from "next-auth";
 import { options } from "../api/auth/[...nextauth]/options";
+import LoginRequired from "@/components/LoginRequired";
 
 export default async function Staking() {
   const session = await getServerSession(options);
 
   const wallet = session?.user?.name;
+
+  if (!wallet) {
+    return <LoginRequired message="Connect your wallet to opt in and claim staking rewards." />;
+  }
+
   const staker = await isStaker(wallet ?? "");
 
   const rewards: Rewards[] = await getClaimableRewards(wallet ?? "");
