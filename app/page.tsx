@@ -55,7 +55,7 @@ export default async function Home() {
             Visit <span className="text-brand">Moon Ape Lab</span>
           </div>
           <p className="text-[oklch(0.62_0.01_260)] text-sm mt-2 flex-1">
-            Explore the main site — story, roadmap, and community.
+            Explore the main site: Get the story, roadmap, and community.
           </p>
           <a
             href="https://moonapelab.com"
