@@ -50,4 +50,6 @@ No test framework is configured. There are no tests.
 
 Required: `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `DATABASE_URL`, `NEXT_PUBLIC_NETWORK_RPC`, `NEXT_PUBLIC_AVATAR_CONTRACT`, `NEXT_PUBLIC_GENESIS_CONTRACT`, `NEXT_PUBLIC_MUTANT_CONTRACT`, `ADMIN_WALLET_ADDRESS`, `AVATAR_BLENDER_FOLDER`.
 
-Optional: `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (has hardcoded fallback).
+Optional: `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (has hardcoded fallback), `OPENSEA_API_KEY` (used by `lib/opensea.ts` for home page listings; listings are hidden when unset).
+
+See `.env.example` for a template.
